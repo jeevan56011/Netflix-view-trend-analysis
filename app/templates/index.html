@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Viewing Trends - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        section img {
+            max-width: 90%;
+            height: auto;
+            border: 2px solid #333;
+            padding: 5px;
+            background: lightgoldenrodyellow;
+            margin-bottom: 30px;
+        }
+        section {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Netflix Viewing Trends - Dashboard</h1>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('main.home') }}">Home</a></li>
+                <li><a href="{{ url_for('main.dashboard') }}">Dashboard</a></li>
+                <li><a href="{{ url_for('main.index') }}">Graphs</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Trends and Insights</h2>
+        <p>Here you'll find the data visualizations and insights based on the Netflix viewing trends across countries.</p>
+
+        <section>
+            <h3>Genre Distribution (Pie Chart)</h3>
+            <img src="{{ url_for('main.generate_pie_chart') }}" alt="Pie Chart">
+
+            <h3>Top 10 Countries by Viewing Count (Bar Graph)</h3>
+            <img src="{{ url_for('main.generate_bar_graph') }}" alt="Bar Graph">
+
+            <h3>Monthly Views Over Time (Line Chart)</h3>
+            <img src="{{ url_for('main.generate_line_chart') }}" alt="Line Chart">
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Netflix Trends</p>
+    </footer>
+</body>
+</html>
